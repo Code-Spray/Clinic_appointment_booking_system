@@ -1,0 +1,94 @@
+:root {
+  --primary: #1D2A3A;
+  --secondary: #5BBF09;
+  --tertiary: #10B981;
+  --neutral: #64748B;
+  --white: #FFFFFF;
+
+  --bg-main: #F4F7FB;
+
+  /* UI Elements*/
+  --radius: 8px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--primary);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+
+/* Shared: Navbar */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--white);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--neutral);
+  font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-login,
+.btn-signup {
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+.btn-login {
+  color: var(--primary);
+  border: 1px solid #e2e8f0;
+  background-color: var(--white);
+}
+
+.btn-signup {
+  color: var(--white);
+  background-color: var(--primary);
+}
+
+
+/* Shared: Footer */
+.footer {
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+}
