@@ -66,6 +66,7 @@ clinic-booking-frontend/
 │   └── admin.css
 │
 ├── js/
+│   ├── data.js                 # البيانات الأولية
 │   ├── shared.js
 │   ├── index.js
 │   ├── auth.js
