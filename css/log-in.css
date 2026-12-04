@@ -1,0 +1,134 @@
+/* Main Form Card */
+
+.main-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.form-card {
+  background-color: var(--white);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 450px;
+  /* أصغر شوية من الـ sign-up لأن الفيلدز أقل */
+}
+
+.form-card h1 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--neutral);
+  margin-bottom: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--primary);
+}
+
+.input-group input {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  outline: none;
+  width: 100%;
+}
+
+.input-group input:focus {
+  border-color: var(--primary);
+}
+
+/* Row: Remember me + Forgot password */
+
+.options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.forgot-link {
+  font-size: 0.85rem;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot-link:hover {
+  color: var(--secondary);
+}
+
+/* Submit Button */
+
+.btn-submit {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.btn-submit:hover {
+  opacity: 0.9;
+}
+
+/* Bottom Link */
+
+.signup-link {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--neutral);
+}
+
+.signup-link a {
+  color: var(--primary);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  color: var(--secondary);
+}
+
+/* Responsive Design */
+
+@media (max-width: 767px) {
+  .nav-links {
+    display: none;
+  }
+
+  .form-card {
+    padding: 1.5rem;
+  }
+}
