@@ -3,13 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Healthier Clinics</title>
   <link rel="stylesheet" href="css/shared.css">
   <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-  
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Book your appointment with the right doctor</h1>
+      <p>Find trusted specialists, check their availability, and book your visit in a few simple steps.</p>
+      <div class="hero-actions">
+        <a href="#doctors" class="btn-primary">Find a doctor</a>
+        <a href="pages/sign-up.html" class="btn-outline">Create account</a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="feature-card">
+        <h3>Easy booking</h3>
+        <p>Choose a doctor, pick a time that suits you, and confirm.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Qualified doctors</h3>
+        <p>Every doctor has verified qualifications and years of experience.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Manage your visits</h3>
+        <p>View and cancel your appointments from your profile at any time.</p>
+      </div>
+    </section>
+
+    <!-- Doctors -->
+    <section class="doctors" id="doctors">
+      <div class="section-header">
+        <h2>Our Doctors</h2>
+        <p>Meet our specialists and book a visit.</p>
+      </div>
+      <div class="doctors-grid" id="doctors-list"></div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/index.js"></script>
 </body>
-<script src="js/shared.js"></script>
-<script src="js/index.js"></script>
 </html>

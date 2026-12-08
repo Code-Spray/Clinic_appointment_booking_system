@@ -92,3 +92,12 @@ body {
   padding: 1.5rem;
   font-size: 0.85rem;
 }
+
+
+/* Shared: Form error message */
+.form-error {
+  color: #DC2626;
+  font-size: 0.85rem;
+  min-height: 1rem;
+  margin-bottom: 1rem;
+}
