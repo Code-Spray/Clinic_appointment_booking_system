@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Specialties - Admin - Healthier Clinics</title>
+    <link rel="stylesheet" href="../../css/shared.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+
+<body>
+
+    <main class="admin-main">
+
+        <section class="admin-header">
+            <div>
+                <h1>Manage Specialties</h1>
+                <p class="subtitle">Add, edit, or remove medical specialties.</p>
+            </div>
+            <button id="new-specialty-btn" class="btn btn-primary">+ Add Specialty</button>
+        </section>
+
+        <section class="admin-card">
+            <div class="toolbar">
+                <input type="search" id="search" placeholder="Search by name or description">
+                <span id="count" class="count"></span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Arabic name</th>
+                            <th>Description</th>
+                            <th>Doctors</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="specialties-body"></tbody>
+                </table>
+            </div>
+
+            <p id="empty-msg" class="empty hidden">No specialties found.</p>
+        </section>
+
+        <section class="admin-card hidden" id="form-section">
+            <h2 id="form-title">Add Specialty</h2>
+
+            <form id="specialty-form" novalidate>
+                <input type="hidden" id="specialty-id">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="name">Name (English)</label>
+                        <input type="text" id="name" placeholder="Cardiology">
+                        <span class="error" data-error="name"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="nameAr">Name (Arabic)</label>
+                        <input type="text" id="nameAr" placeholder="قلب وأوعية دموية" dir="rtl">
+                        <span class="error" data-error="nameAr"></span>
+                    </div>
+
+                    <div class="field full">
+                        <label for="description">Description</label>
+                        <textarea id="description" rows="3" placeholder="Short description of the specialty"></textarea>
+                        <span class="error" data-error="description"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+</body>
+<script src="../../js/shared.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/admin-utils.js"></script>
+<script src="../../js/admin-specialties.js"></script>
+
+</html>

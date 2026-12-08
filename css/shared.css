@@ -101,3 +101,69 @@ body {
   min-height: 1rem;
   margin-bottom: 1rem;
 }
+
+
+/* Shared: Admin Dropdown */
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--neutral);
+  user-select: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-dropdown summary::after {
+  content: " ▾";
+  font-size: 0.7rem;
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown.active summary {
+  color: var(--primary);
+}
+
+.nav-dropdown.active summary {
+  font-weight: 600;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+  background-color: var(--white);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 100;
+}
+
+.dropdown-menu a {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  color: var(--neutral);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--bg-main);
+  color: var(--primary);
+}
+
+.dropdown-menu a.active {
+  color: var(--primary);
+  font-weight: 600;
+}

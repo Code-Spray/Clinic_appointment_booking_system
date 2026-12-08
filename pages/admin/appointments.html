@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Appointments - Admin - Healthier Clinics</title>
+    <link rel="stylesheet" href="../../css/shared.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+
+<body>
+
+    <main class="admin-main">
+
+        <section class="admin-header">
+            <div>
+                <h1>Manage Appointments</h1>
+                <p class="subtitle">View, update, and manage all bookings in the system.</p>
+            </div>
+            <button id="new-appointment-btn" class="btn btn-primary">+ Add Appointment</button>
+        </section>
+
+        <section class="admin-card">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <input type="search" id="search" placeholder="Search by patient, doctor or specialty">
+                    <select id="status-filter">
+                        <option value="all">All statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <span id="count" class="count"></span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Specialty</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Fee</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-body"></tbody>
+                </table>
+            </div>
+
+            <p id="empty-msg" class="empty hidden">No appointments found.</p>
+        </section>
+
+        <section class="admin-card hidden" id="form-section">
+            <h2 id="form-title">Add Appointment</h2>
+
+            <form id="appointment-form" novalidate>
+                <input type="hidden" id="appointment-id">
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="patientId">Patient</label>
+                        <select id="patientId"></select>
+                        <span class="error" data-error="patientId"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="doctorId">Doctor</label>
+                        <select id="doctorId"></select>
+                        <span class="error" data-error="doctorId"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="date">Date</label>
+                        <input type="date" id="date">
+                        <span class="error" data-error="date"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="time">Time</label>
+                        <select id="time"></select>
+                        <span class="error" data-error="time"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="paymentMethod">Payment method</label>
+                        <select id="paymentMethod">
+                            <option value="cash">Cash</option>
+                            <option value="card">Card</option>
+                        </select>
+                        <span class="error" data-error="paymentMethod"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <span class="error" data-error="status"></span>
+                    </div>
+
+                    <div class="field full">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Reason for visit (optional)"></textarea>
+                        <span class="error" data-error="notes"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+</body>
+<script src="../../js/shared.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/admin-utils.js"></script>
+<script src="../../js/admin-appointments.js"></script>
+
+</html>
