@@ -15,56 +15,64 @@ function showToast(msg, type) {
 }
 
 function clearErrors() {
-  const spans = document.querySelectorAll(".error");
-  for (let i = 0; i < spans.length; i++) {
-    spans[i].textContent = "";
-  }
+  document.querySelectorAll(".error").forEach(function (span) {
+    span.textContent = "";
+  });
 }
 
 function setError(field, msg) {
   document.querySelector('[data-error="' + field + '"]').textContent = msg;
 }
 
+function findSpecialty(id) {
+  const found = db.specialties.filter(function (s) {
+    return s.id === id;
+  });
+  if (found.length === 0) return null;
+  return found[0];
+}
+
 function countDoctors(specId) {
-  let count = 0;
-  for (let i = 0; i < db.users.length; i++) {
-    if (db.users[i].role === "doctor" && db.users[i].doctorInfo.specialtyId === specId) {
-      count++;
-    }
-  }
-  return count;
+  const list = db.users.filter(function (u) {
+    return u.role === "doctor" && u.doctorInfo.specialtyId === specId;
+  });
+  return list.length;
 }
 
 /* ---------- Show list ---------- */
 
 function render() {
   const q = document.getElementById("search").value.trim().toLowerCase();
-  let html = "";
-  let shown = 0;
 
-  for (let i = 0; i < db.specialties.length; i++) {
-    const s = db.specialties[i];
+  const shownList = db.specialties.filter(function (s) {
     const text = (s.name + " " + s.nameAr + " " + s.description).toLowerCase();
+    return text.indexOf(q) !== -1;
+  });
 
-    if (text.includes(q)) {
-      shown++;
-      html += `
-        <tr>
-          <td>${s.name}</td>
-          <td>${s.nameAr}</td>
-          <td>${s.description}</td>
-          <td>${countDoctors(s.id)}</td>
-          <td class="actions">
-            <button class="btn btn-small btn-secondary" onclick="editSpecialty(${s.id})">Edit</button>
-            <button class="btn btn-small btn-danger" onclick="deleteSpecialty(${s.id})">Delete</button>
-          </td>
-        </tr>`;
-    }
-  }
+  let html = "";
+  shownList.forEach(function (s) {
+    html += `
+      <tr>
+        <td>${s.name}</td>
+        <td>${s.nameAr}</td>
+        <td>${s.description}</td>
+        <td>${countDoctors(s.id)}</td>
+        <td class="actions">
+          <button class="btn btn-small btn-secondary" onclick="editSpecialty(${s.id})">Edit</button>
+          <button class="btn btn-small btn-danger" onclick="deleteSpecialty(${s.id})">Delete</button>
+        </td>
+      </tr>`;
+  });
 
   document.getElementById("specialties-body").innerHTML = html;
-  document.getElementById("count").textContent = shown + " specialty(ies)";
-  document.getElementById("empty-msg").classList.toggle("hidden", shown > 0);
+  document.getElementById("count").textContent = shownList.length + " specialty(ies)";
+
+  const empty = document.getElementById("empty-msg");
+  if (shownList.length > 0) {
+    empty.classList.add("hidden");
+  } else {
+    empty.classList.remove("hidden");
+  }
 }
 
 /* ---------- Form ---------- */
@@ -90,10 +98,8 @@ function openAdd() {
 }
 
 function editSpecialty(id) {
-  let s = null;
-  for (let i = 0; i < db.specialties.length; i++) {
-    if (db.specialties[i].id === id) s = db.specialties[i];
-  }
+  const s = findSpecialty(id);
+  if (s === null) return;
 
   editId = id;
   document.getElementById("form-title").textContent = "Edit Specialty";
@@ -122,12 +128,12 @@ function validate(d) {
     setError("name", "Name must be at least 2 characters.");
     ok = false;
   } else {
-    for (let i = 0; i < db.specialties.length; i++) {
-      const s = db.specialties[i];
-      if (s.name.toLowerCase() === d.name.toLowerCase() && s.id !== editId) {
-        setError("name", "This specialty already exists.");
-        ok = false;
-      }
+    const sameName = db.specialties.filter(function (s) {
+      return s.name.toLowerCase() === d.name.toLowerCase() && s.id !== editId;
+    });
+    if (sameName.length > 0) {
+      setError("name", "This specialty already exists.");
+      ok = false;
     }
   }
 
@@ -147,29 +153,26 @@ function validate(d) {
 /* ---------- Save / Delete ---------- */
 
 function saveSpecialty(d) {
-  if (editId) {
-    let s = null;
-    for (let i = 0; i < db.specialties.length; i++) {
-      if (db.specialties[i].id === editId) s = db.specialties[i];
-    }
-
+  if (editId !== null) {
+    const s = findSpecialty(editId);
     const oldName = s.name;
+
     s.name = d.name;
     s.nameAr = d.nameAr;
     s.description = d.description;
 
     // update the copied names in doctors and appointments
-    for (let i = 0; i < db.users.length; i++) {
-      const u = db.users[i];
+    db.users.forEach(function (u) {
       if (u.role === "doctor" && u.doctorInfo.specialtyId === editId) {
         u.doctorInfo.specialtyName = d.name;
       }
-    }
-    for (let i = 0; i < db.appointments.length; i++) {
-      if (db.appointments[i].specialtyName === oldName) {
-        db.appointments[i].specialtyName = d.name;
+    });
+
+    db.appointments.forEach(function (a) {
+      if (a.specialtyName === oldName) {
+        a.specialtyName = d.name;
       }
-    }
+    });
 
     showToast("Specialty updated.", "success");
   } else {
@@ -195,11 +198,9 @@ function deleteSpecialty(id) {
 
   if (!confirm("Delete this specialty?")) return;
 
-  const newList = [];
-  for (let i = 0; i < db.specialties.length; i++) {
-    if (db.specialties[i].id !== id) newList.push(db.specialties[i]);
-  }
-  db.specialties = newList;
+  db.specialties = db.specialties.filter(function (s) {
+    return s.id !== id;
+  });
 
   save();
   render();

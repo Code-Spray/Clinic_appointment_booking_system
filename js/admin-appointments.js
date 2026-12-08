@@ -15,10 +15,9 @@ function showToast(msg, type) {
 }
 
 function clearErrors() {
-  const spans = document.querySelectorAll(".error");
-  for (let i = 0; i < spans.length; i++) {
-    spans[i].textContent = "";
-  }
+  document.querySelectorAll(".error").forEach(function (span) {
+    span.textContent = "";
+  });
 }
 
 function setError(field, msg) {
@@ -26,14 +25,26 @@ function setError(field, msg) {
 }
 
 function findUser(id) {
-  for (let i = 0; i < db.users.length; i++) {
-    if (db.users[i].id === id) return db.users[i];
-  }
-  return null;
+  const found = db.users.filter(function (u) {
+    return u.id === id;
+  });
+  if (found.length === 0) return null;
+  return found[0];
+}
+
+function findAppointment(id) {
+  const found = db.appointments.filter(function (a) {
+    return a.id === id;
+  });
+  if (found.length === 0) return null;
+  return found[0];
 }
 
 function todayStr() {
-  return new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const month = ("0" + (now.getMonth() + 1)).slice(-2);
+  const day = ("0" + now.getDate()).slice(-2);
+  return now.getFullYear() + "-" + month + "-" + day;
 }
 
 function dayName(dateStr) {
@@ -48,23 +59,24 @@ function render() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const status = document.getElementById("status-filter").value;
 
-  // newest first
-  const list = db.appointments.slice().sort(function (a, b) {
-    return (b.date + b.time).localeCompare(a.date + a.time);
+  // copy the list, then sort it newest first
+  const list = db.appointments.slice();
+  list.sort(function (a, b) {
+    const keyA = a.date + " " + a.time;
+    const keyB = b.date + " " + b.time;
+    if (keyA < keyB) return 1;
+    if (keyA > keyB) return -1;
+    return 0;
+  });
+
+  const shownList = list.filter(function (a) {
+    const text = (a.patientName + " " + a.doctorName + " " + a.specialtyName).toLowerCase();
+    if (status !== "all" && a.status !== status) return false;
+    return text.indexOf(q) !== -1;
   });
 
   let html = "";
-  let shown = 0;
-
-  for (let i = 0; i < list.length; i++) {
-    const a = list[i];
-    const text = (a.patientName + " " + a.doctorName + " " + a.specialtyName).toLowerCase();
-
-    if (status !== "all" && a.status !== status) continue;
-    if (!text.includes(q)) continue;
-
-    shown++;
-
+  shownList.forEach(function (a) {
     // buttons depend on the current status
     let buttons = "";
     if (a.status === "pending") {
@@ -92,11 +104,17 @@ function render() {
           <button class="btn btn-small btn-danger" onclick="deleteAppointment(${a.id})">Delete</button>
         </td>
       </tr>`;
-  }
+  });
 
   document.getElementById("appointments-body").innerHTML = html;
-  document.getElementById("count").textContent = shown + " appointment(s)";
-  document.getElementById("empty-msg").classList.toggle("hidden", shown > 0);
+  document.getElementById("count").textContent = shownList.length + " appointment(s)";
+
+  const empty = document.getElementById("empty-msg");
+  if (shownList.length > 0) {
+    empty.classList.add("hidden");
+  } else {
+    empty.classList.remove("hidden");
+  }
 }
 
 /* ---------- Form ---------- */
@@ -105,15 +123,14 @@ function fillSelects() {
   let patientsHtml = '<option value="">Select patient</option>';
   let doctorsHtml = '<option value="">Select doctor</option>';
 
-  for (let i = 0; i < db.users.length; i++) {
-    const u = db.users[i];
+  db.users.forEach(function (u) {
     if (u.role === "patient") {
-      patientsHtml += `<option value="${u.id}">${u.name}</option>`;
+      patientsHtml += '<option value="' + u.id + '">' + u.name + "</option>";
     }
     if (u.role === "doctor") {
-      doctorsHtml += `<option value="${u.id}">${u.name} - ${u.doctorInfo.specialtyName}</option>`;
+      doctorsHtml += '<option value="' + u.id + '">' + u.name + " - " + u.doctorInfo.specialtyName + "</option>";
     }
-  }
+  });
 
   document.getElementById("patientId").innerHTML = patientsHtml;
   document.getElementById("doctorId").innerHTML = doctorsHtml;
@@ -123,12 +140,14 @@ function fillTimes(doctorId, selected) {
   const doctor = findUser(Number(doctorId));
   let html = '<option value="">Select time</option>';
 
-  if (doctor) {
-    for (let i = 0; i < doctor.doctorInfo.availableTimes.length; i++) {
-      const t = doctor.doctorInfo.availableTimes[i];
-      const isSelected = t === selected ? "selected" : "";
-      html += `<option value="${t}" ${isSelected}>${t}</option>`;
-    }
+  if (doctor !== null) {
+    doctor.doctorInfo.availableTimes.forEach(function (t) {
+      if (t === selected) {
+        html += '<option value="' + t + '" selected>' + t + "</option>";
+      } else {
+        html += '<option value="' + t + '">' + t + "</option>";
+      }
+    });
   }
 
   document.getElementById("time").innerHTML = html;
@@ -151,16 +170,14 @@ function openAdd() {
   document.getElementById("form-title").textContent = "Add Appointment";
   document.getElementById("appointment-form").reset();
   fillSelects();
-  fillTimes("");
+  fillTimes("", "");
   clearErrors();
   openForm();
 }
 
 function editAppointment(id) {
-  let a = null;
-  for (let i = 0; i < db.appointments.length; i++) {
-    if (db.appointments[i].id === id) a = db.appointments[i];
-  }
+  const a = findAppointment(id);
+  if (a === null) return;
 
   editId = id;
   document.getElementById("form-title").textContent = "Edit Appointment";
@@ -197,12 +214,12 @@ function validate(d) {
   const patient = findUser(d.patientId);
   const doctor = findUser(d.doctorId);
 
-  if (!patient) {
+  if (patient === null) {
     setError("patientId", "Select a patient.");
     ok = false;
   }
 
-  if (!doctor) {
+  if (doctor === null) {
     setError("doctorId", "Select a doctor.");
     ok = false;
   }
@@ -210,10 +227,10 @@ function validate(d) {
   if (d.date === "") {
     setError("date", "Date is required.");
     ok = false;
-  } else if (!editId && d.date < todayStr()) {
+  } else if (editId === null && d.date < todayStr()) {
     setError("date", "Date can't be in the past.");
     ok = false;
-  } else if (doctor && !doctor.doctorInfo.availableDays.includes(dayName(d.date))) {
+  } else if (doctor !== null && doctor.doctorInfo.availableDays.indexOf(dayName(d.date)) === -1) {
     setError("date", "Doctor is not available on " + dayName(d.date) + ".");
     ok = false;
   }
@@ -222,13 +239,13 @@ function validate(d) {
     setError("time", "Select a time.");
     ok = false;
   } else {
-    for (let i = 0; i < db.appointments.length; i++) {
-      const a = db.appointments[i];
-      const sameSlot = a.doctorId === d.doctorId && a.date === d.date && a.time === d.time;
-      if (sameSlot && a.status !== "cancelled" && a.id !== editId) {
-        setError("time", "This slot is already booked.");
-        ok = false;
-      }
+    const sameSlot = db.appointments.filter(function (a) {
+      return a.doctorId === d.doctorId && a.date === d.date && a.time === d.time
+        && a.status !== "cancelled" && a.id !== editId;
+    });
+    if (sameSlot.length > 0) {
+      setError("time", "This slot is already booked.");
+      ok = false;
     }
   }
 
@@ -241,13 +258,10 @@ function saveAppointment(d) {
   const patient = findUser(d.patientId);
   const doctor = findUser(d.doctorId);
 
-  if (editId) {
-    let a = null;
-    for (let i = 0; i < db.appointments.length; i++) {
-      if (db.appointments[i].id === editId) a = db.appointments[i];
-    }
+  if (editId !== null) {
+    const a = findAppointment(editId);
 
-    // keep the old fee if the doctor didn't change
+    // change the fee only if the doctor changed
     if (a.doctorId !== d.doctorId) {
       a.fee = doctor.doctorInfo.consultationFee;
     }
@@ -290,9 +304,8 @@ function saveAppointment(d) {
 function setStatus(id, newStatus) {
   if (newStatus === "cancelled" && !confirm("Cancel this appointment?")) return;
 
-  for (let i = 0; i < db.appointments.length; i++) {
-    if (db.appointments[i].id === id) db.appointments[i].status = newStatus;
-  }
+  const a = findAppointment(id);
+  if (a !== null) a.status = newStatus;
 
   save();
   render();
@@ -302,11 +315,9 @@ function setStatus(id, newStatus) {
 function deleteAppointment(id) {
   if (!confirm("Delete this appointment?")) return;
 
-  const newList = [];
-  for (let i = 0; i < db.appointments.length; i++) {
-    if (db.appointments[i].id !== id) newList.push(db.appointments[i]);
-  }
-  db.appointments = newList;
+  db.appointments = db.appointments.filter(function (a) {
+    return a.id !== id;
+  });
 
   save();
   render();
@@ -319,6 +330,7 @@ document.getElementById("new-appointment-btn").onclick = openAdd;
 document.getElementById("cancel-btn").onclick = closeForm;
 document.getElementById("search").oninput = render;
 document.getElementById("status-filter").onchange = render;
+
 document.getElementById("doctorId").onchange = function () {
   fillTimes(document.getElementById("doctorId").value, "");
 };

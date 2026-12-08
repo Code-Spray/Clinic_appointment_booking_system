@@ -15,10 +15,9 @@ function showToast(msg, type) {
 }
 
 function clearErrors() {
-  const spans = document.querySelectorAll(".error");
-  for (let i = 0; i < spans.length; i++) {
-    spans[i].textContent = "";
-  }
+  document.querySelectorAll(".error").forEach(function (span) {
+    span.textContent = "";
+  });
 }
 
 function setError(field, msg) {
@@ -26,43 +25,43 @@ function setError(field, msg) {
 }
 
 function todayStr() {
-  return new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const month = ("0" + (now.getMonth() + 1)).slice(-2);
+  const day = ("0" + now.getDate()).slice(-2);
+  return now.getFullYear() + "-" + month + "-" + day;
 }
 
 function findUser(id) {
-  for (let i = 0; i < db.users.length; i++) {
-    if (db.users[i].id === id) return db.users[i];
-  }
-  return null;
+  const found = db.users.filter(function (u) {
+    return u.id === id;
+  });
+  if (found.length === 0) return null;
+  return found[0];
 }
 
 // number of appointments for a patient (optionally only active ones)
 function countAppointments(id, onlyActive) {
-  let count = 0;
-  for (let i = 0; i < db.appointments.length; i++) {
-    const a = db.appointments[i];
-    if (a.patientId !== id) continue;
-    if (onlyActive && a.status !== "pending" && a.status !== "confirmed") continue;
-    count++;
-  }
-  return count;
+  const list = db.appointments.filter(function (a) {
+    if (a.patientId !== id) return false;
+    if (onlyActive && a.status !== "pending" && a.status !== "confirmed") return false;
+    return true;
+  });
+  return list.length;
 }
 
 /* ---------- Show list ---------- */
 
 function render() {
   const q = document.getElementById("search").value.trim().toLowerCase();
-  let html = "";
-  let shown = 0;
 
-  for (let i = 0; i < db.users.length; i++) {
-    const p = db.users[i];
-    if (p.role !== "patient") continue;
-
+  const patients = db.users.filter(function (p) {
+    if (p.role !== "patient") return false;
     const text = (p.name + " " + p.email + " " + p.phone).toLowerCase();
-    if (!text.includes(q)) continue;
+    return text.indexOf(q) !== -1;
+  });
 
-    shown++;
+  let html = "";
+  patients.forEach(function (p) {
     html += `
       <tr>
         <td>${p.name}</td>
@@ -76,11 +75,17 @@ function render() {
           <button class="btn btn-small btn-danger" onclick="deletePatient(${p.id})">Delete</button>
         </td>
       </tr>`;
-  }
+  });
 
   document.getElementById("patients-body").innerHTML = html;
-  document.getElementById("count").textContent = shown + " patient(s)";
-  document.getElementById("empty-msg").classList.toggle("hidden", shown > 0);
+  document.getElementById("count").textContent = patients.length + " patient(s)";
+
+  const empty = document.getElementById("empty-msg");
+  if (patients.length > 0) {
+    empty.classList.add("hidden");
+  } else {
+    empty.classList.remove("hidden");
+  }
 }
 
 /* ---------- Form ---------- */
@@ -108,6 +113,7 @@ function openAdd() {
 
 function editPatient(id) {
   const p = findUser(id);
+  if (p === null) return;
 
   editId = id;
   document.getElementById("form-title").textContent = "Edit Patient";
@@ -129,10 +135,10 @@ function editPatient(id) {
 function splitList(text) {
   const parts = text.split(",");
   const result = [];
-  for (let i = 0; i < parts.length; i++) {
-    const item = parts[i].trim();
+  parts.forEach(function (part) {
+    const item = part.trim();
     if (item !== "") result.push(item);
-  }
+  });
   return result;
 }
 
@@ -166,11 +172,12 @@ function validate(d) {
     setError("email", "Enter a valid email.");
     ok = false;
   } else {
-    for (let i = 0; i < db.users.length; i++) {
-      if (db.users[i].email === d.email && db.users[i].id !== editId) {
-        setError("email", "This email is already used.");
-        ok = false;
-      }
+    const sameEmail = db.users.filter(function (u) {
+      return u.email === d.email && u.id !== editId;
+    });
+    if (sameEmail.length > 0) {
+      setError("email", "This email is already used.");
+      ok = false;
     }
   }
 
@@ -213,7 +220,7 @@ function validate(d) {
 /* ---------- Save / Delete ---------- */
 
 function savePatient(d) {
-  if (editId) {
+  if (editId !== null) {
     const p = findUser(editId);
 
     p.name = d.name;
@@ -263,11 +270,9 @@ function deletePatient(id) {
 
   if (!confirm("Delete this patient?")) return;
 
-  const newList = [];
-  for (let i = 0; i < db.users.length; i++) {
-    if (db.users[i].id !== id) newList.push(db.users[i]);
-  }
-  db.users = newList;
+  db.users = db.users.filter(function (u) {
+    return u.id !== id;
+  });
 
   save();
   render();

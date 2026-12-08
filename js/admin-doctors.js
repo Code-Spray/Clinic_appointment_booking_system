@@ -1,363 +1,404 @@
-const $ = (id) => document.getElementById(id);
-
-const els = {
-  body: $("doctors-body"),
-  search: $("search"),
-  count: $("count"),
-  empty: $("empty-msg"),
-  newBtn: $("new-doctor-btn"),
-  formSection: $("form-section"),
-  formTitle: $("form-title"),
-  form: $("doctor-form"),
-  id: $("doctor-id"),
-  specialty: $("specialtyId"),
-  password: $("password"),
-  cancelBtn: $("cancel-btn"),
-  toast: $("toast"),
-};
+let db = JSON.parse(localStorage.getItem("data"));
+let editId = null;
 
 const VALID_DAYS = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
-const TEXT_FIELDS = ["name", "email", "phone", "password", "gender", "birthDate", "address",
-  "specialtyId", "experienceYears", "consultationFee", "bio", "clinicAddress",
-  "clinicPhone", "isActive", "availableDays", "availableTimes", "languages"];
-
-let db = JSON.parse(localStorage.getItem("data"));
-let toastTimer = null;
-
-/* ---------- Helpers ---------- */
 
 function save() {
   localStorage.setItem("data", JSON.stringify(db));
 }
 
-function getDoctors() {
-  return db.users.filter((u) => u.role === "doctor");
+function showToast(msg, type) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast show " + type;
+  setTimeout(function () {
+    t.classList.remove("show");
+  }, 3000);
 }
 
-function splitList(str) {
-  return str.split(",").map((s) => s.trim()).filter(Boolean);
+function todayStr() {
+  const now = new Date();
+  const month = ("0" + (now.getMonth() + 1)).slice(-2);
+  const day = ("0" + now.getDate()).slice(-2);
+  return now.getFullYear() + "-" + month + "-" + day;
 }
 
-function today() {
-  return new Date().toISOString().slice(0, 10);
+function getValue(id) {
+  return document.getElementById(id).value.trim();
 }
 
-function escapeHtml(str) {
-  return String(str ?? "").replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
+function setValue(id, value) {
+  document.getElementById(id).value = value;
 }
 
-function showToast(msg, type = "success") {
-  els.toast.textContent = msg;
-  els.toast.className = `toast show ${type}`;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => els.toast.classList.remove("show"), 3000);
+function splitList(text) {
+  const parts = text.split(",");
+  const result = [];
+  parts.forEach(function (part) {
+    const item = part.trim();
+    if (item !== "") result.push(item);
+  });
+  return result;
 }
 
-/* ---------- Render ---------- */
+function findUser(id) {
+  const found = db.users.filter(function (u) {
+    return u.id === id;
+  });
+  if (found.length === 0) return null;
+  return found[0];
+}
+
+function findSpecialtyName(id) {
+  const found = db.specialties.filter(function (s) {
+    return s.id === id;
+  });
+  if (found.length === 0) return "";
+  return found[0].name;
+}
+
+/* ---------- Errors ---------- */
+
+function clearErrors() {
+  document.querySelectorAll(".error").forEach(function (span) {
+    span.textContent = "";
+  });
+  document.querySelectorAll("input, select, textarea").forEach(function (field) {
+    field.classList.remove("invalid");
+  });
+}
+
+function setError(field, msg) {
+  document.querySelector('[data-error="' + field + '"]').textContent = msg;
+  document.getElementById(field).classList.add("invalid");
+}
+
+/* ---------- Show list ---------- */
 
 function render() {
-  const q = els.search.value.trim().toLowerCase();
+  const q = document.getElementById("search").value.trim().toLowerCase();
 
-  const list = getDoctors().filter((d) => {
-    if (!q) return true;
-    return [d.name, d.email, d.doctorInfo.specialtyName]
-      .some((text) => text.toLowerCase().includes(q));
+  const doctors = db.users.filter(function (u) {
+    if (u.role !== "doctor") return false;
+    const text = (u.name + " " + u.email + " " + u.doctorInfo.specialtyName).toLowerCase();
+    return text.indexOf(q) !== -1;
   });
 
-  els.count.textContent = `${list.length} doctor(s)`;
-  els.empty.classList.toggle("hidden", list.length > 0);
+  let html = "";
+  doctors.forEach(function (d) {
+    let badge = '<span class="badge badge-inactive">Inactive</span>';
+    if (d.doctorInfo.isActive) {
+      badge = '<span class="badge badge-active">Active</span>';
+    }
 
-  els.body.innerHTML = list.map((d) => {
-    const i = d.doctorInfo;
-    return `
+    html += `
       <tr>
-        <td>${escapeHtml(d.name)}</td>
-        <td>${escapeHtml(d.email)}</td>
-        <td>${escapeHtml(i.specialtyName)}</td>
-        <td>${i.consultationFee} EGP</td>
-        <td>
-          <span class="badge ${i.isActive ? "badge-active" : "badge-inactive"}">
-            ${i.isActive ? "Active" : "Inactive"}
-          </span>
-        </td>
+        <td>${d.name}</td>
+        <td>${d.email}</td>
+        <td>${d.doctorInfo.specialtyName}</td>
+        <td>${d.doctorInfo.consultationFee} EGP</td>
+        <td>${badge}</td>
         <td class="actions">
-          <button class="btn btn-small btn-secondary" data-action="edit" data-id="${d.id}">Edit</button>
-          <button class="btn btn-small btn-danger" data-action="delete" data-id="${d.id}">Delete</button>
+          <button class="btn btn-small btn-secondary" onclick="openEditForm(${d.id})">Edit</button>
+          <button class="btn btn-small btn-danger" onclick="deleteDoctor(${d.id})">Delete</button>
         </td>
       </tr>`;
-  }).join("");
+  });
+
+  document.getElementById("doctors-body").innerHTML = html;
+  document.getElementById("count").textContent = doctors.length + " doctor(s)";
+
+  const empty = document.getElementById("empty-msg");
+  if (doctors.length > 0) {
+    empty.classList.add("hidden");
+  } else {
+    empty.classList.remove("hidden");
+  }
 }
 
 function populateSpecialties() {
-  els.specialty.innerHTML = `<option value="">Select specialty</option>` +
-    db.specialties.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+  let html = '<option value="">Select specialty</option>';
+  db.specialties.forEach(function (s) {
+    html += '<option value="' + s.id + '">' + s.name + "</option>";
+  });
+  document.getElementById("specialtyId").innerHTML = html;
 }
 
 /* ---------- Form ---------- */
 
-function openAddForm() {
-  els.form.reset();
-  els.id.value = "";
-  els.formTitle.textContent = "Add Doctor";
-  els.password.placeholder = "At least 6 characters";
-  clearErrors();
-  els.formSection.classList.remove("hidden");
-  els.formSection.scrollIntoView({ behavior: "smooth" });
-}
-
-function openEditForm(id) {
-  const u = db.users.find((x) => x.id === id);
-  if (!u) return;
-  const i = u.doctorInfo;
-
-  const values = {
-    name: u.name,
-    email: u.email,
-    phone: u.phone,
-    password: "",
-    gender: u.gender,
-    birthDate: u.birthDate,
-    address: u.address,
-    specialtyId: i.specialtyId,
-    experienceYears: i.experienceYears,
-    consultationFee: i.consultationFee,
-    bio: i.bio,
-    clinicAddress: i.clinicAddress,
-    clinicPhone: i.clinicPhone,
-    isActive: String(i.isActive),
-    availableDays: i.availableDays.join(", "),
-    availableTimes: i.availableTimes.join(", "),
-    languages: i.languages.join(", "),
-  };
-
-  TEXT_FIELDS.forEach((key) => { $(key).value = values[key] ?? ""; });
-
-  els.id.value = u.id;
-  els.formTitle.textContent = "Edit Doctor";
-  els.password.placeholder = "Leave empty to keep current password";
-  clearErrors();
-  els.formSection.classList.remove("hidden");
-  els.formSection.scrollIntoView({ behavior: "smooth" });
+function showForm() {
+  const section = document.getElementById("form-section");
+  section.classList.remove("hidden");
+  section.scrollIntoView({ behavior: "smooth" });
 }
 
 function closeForm() {
-  els.formSection.classList.add("hidden");
-  els.form.reset();
+  document.getElementById("form-section").classList.add("hidden");
+  document.getElementById("doctor-form").reset();
   clearErrors();
 }
 
+function openAddForm() {
+  editId = null;
+  document.getElementById("doctor-form").reset();
+  document.getElementById("form-title").textContent = "Add Doctor";
+  document.getElementById("password").placeholder = "At least 6 characters";
+  clearErrors();
+  showForm();
+}
+
+function openEditForm(id) {
+  const u = findUser(id);
+  if (u === null) return;
+
+  const info = u.doctorInfo;
+  editId = id;
+
+  setValue("name", u.name);
+  setValue("email", u.email);
+  setValue("phone", u.phone);
+  setValue("password", "");
+  setValue("gender", u.gender);
+  setValue("birthDate", u.birthDate);
+  setValue("address", u.address);
+  setValue("specialtyId", info.specialtyId);
+  setValue("experienceYears", info.experienceYears);
+  setValue("consultationFee", info.consultationFee);
+  setValue("bio", info.bio);
+  setValue("clinicAddress", info.clinicAddress);
+  setValue("clinicPhone", info.clinicPhone);
+  setValue("isActive", String(info.isActive));
+  setValue("availableDays", info.availableDays.join(", "));
+  setValue("availableTimes", info.availableTimes.join(", "));
+  setValue("languages", info.languages.join(", "));
+
+  document.getElementById("form-title").textContent = "Edit Doctor";
+  document.getElementById("password").placeholder = "Leave empty to keep current password";
+  clearErrors();
+  showForm();
+}
+
 function readForm() {
-  const v = (id) => $(id).value.trim();
   return {
-    name: v("name"),
-    email: v("email").toLowerCase(),
-    phone: v("phone"),
-    password: els.password.value,
-    gender: v("gender"),
-    birthDate: v("birthDate"),
-    address: v("address"),
-    specialtyId: Number(v("specialtyId")),
-    experienceYears: v("experienceYears"),
-    consultationFee: v("consultationFee"),
-    bio: v("bio"),
-    clinicAddress: v("clinicAddress"),
-    clinicPhone: v("clinicPhone"),
-    isActive: v("isActive") === "true",
-    availableDays: splitList(v("availableDays")),
-    availableTimes: splitList(v("availableTimes")),
-    languages: splitList(v("languages")),
+    name: getValue("name"),
+    email: getValue("email").toLowerCase(),
+    phone: getValue("phone"),
+    password: document.getElementById("password").value,
+    gender: getValue("gender"),
+    birthDate: getValue("birthDate"),
+    address: getValue("address"),
+    specialtyId: Number(getValue("specialtyId")),
+    experienceYears: getValue("experienceYears"),
+    consultationFee: getValue("consultationFee"),
+    bio: getValue("bio"),
+    clinicAddress: getValue("clinicAddress"),
+    clinicPhone: getValue("clinicPhone"),
+    isActive: getValue("isActive") === "true",
+    availableDays: splitList(getValue("availableDays")),
+    availableTimes: splitList(getValue("availableTimes")),
+    languages: splitList(getValue("languages")),
   };
 }
 
 /* ---------- Validation ---------- */
 
-function validate(d, editingId) {
-  const errors = {};
+function validate(d) {
+  clearErrors();
+  let ok = true;
 
-  if (d.name.length < 3) errors.name = "Name must be at least 3 characters.";
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
-    errors.email = "Enter a valid email.";
-  } else if (db.users.some((u) => u.email === d.email && u.id !== editingId)) {
-    errors.email = "This email is already used.";
+  if (d.name.length < 3) {
+    setError("name", "Name must be at least 3 characters.");
+    ok = false;
   }
 
-  if (!/^01[0125]\d{8}$/.test(d.phone)) {
-    errors.phone = "Enter a valid Egyptian phone number (11 digits).";
+  if (d.email.indexOf("@") === -1 || d.email.indexOf(".") === -1) {
+    setError("email", "Enter a valid email.");
+    ok = false;
+  } else {
+    const sameEmail = db.users.filter(function (u) {
+      return u.email === d.email && u.id !== editId;
+    });
+    if (sameEmail.length > 0) {
+      setError("email", "This email is already used.");
+      ok = false;
+    }
   }
 
-  if ((!editingId || d.password) && d.password.length < 6) {
-    errors.password = "Password must be at least 6 characters.";
+  if (d.phone.length !== 11 || isNaN(d.phone)) {
+    setError("phone", "Phone must be 11 digits.");
+    ok = false;
   }
 
-  if (!d.gender) errors.gender = "Select a gender.";
-  if (!d.birthDate) errors.birthDate = "Birth date is required.";
-  if (!d.address) errors.address = "Address is required.";
-  if (!d.specialtyId) errors.specialtyId = "Select a specialty.";
+  if ((editId === null || d.password !== "") && d.password.length < 6) {
+    setError("password", "Password must be at least 6 characters.");
+    ok = false;
+  }
+
+  if (d.gender === "") {
+    setError("gender", "Select a gender.");
+    ok = false;
+  }
+
+  if (d.birthDate === "") {
+    setError("birthDate", "Birth date is required.");
+    ok = false;
+  }
+
+  if (d.address === "") {
+    setError("address", "Address is required.");
+    ok = false;
+  }
+
+  if (d.specialtyId === 0) {
+    setError("specialtyId", "Select a specialty.");
+    ok = false;
+  }
 
   const exp = Number(d.experienceYears);
   if (d.experienceYears === "" || exp < 0 || exp > 60) {
-    errors.experienceYears = "Enter a value between 0 and 60.";
+    setError("experienceYears", "Enter a value between 0 and 60.");
+    ok = false;
   }
 
   const fee = Number(d.consultationFee);
   if (d.consultationFee === "" || fee < 0) {
-    errors.consultationFee = "Fee must be 0 or more.";
+    setError("consultationFee", "Fee must be 0 or more.");
+    ok = false;
   }
 
-  if (!d.clinicAddress) errors.clinicAddress = "Clinic address is required.";
-
-  if (!/^0\d{8,10}$/.test(d.clinicPhone)) {
-    errors.clinicPhone = "Enter a valid clinic phone number.";
+  if (d.clinicAddress === "") {
+    setError("clinicAddress", "Clinic address is required.");
+    ok = false;
   }
 
-  if (d.availableDays.length === 0 || d.availableDays.some((day) => !VALID_DAYS.includes(day))) {
-    errors.availableDays = "Use valid day names separated by commas.";
+  if (d.clinicPhone.length < 9 || isNaN(d.clinicPhone)) {
+    setError("clinicPhone", "Enter a valid clinic phone number.");
+    ok = false;
   }
 
-  if (d.availableTimes.length === 0 || d.availableTimes.some((t) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(t))) {
-    errors.availableTimes = "Use times like 10:00, 14:30 separated by commas.";
-  }
-
-  if (d.languages.length === 0) errors.languages = "Add at least one language.";
-
-  if (d.bio.length < 10) errors.bio = "Bio must be at least 10 characters.";
-
-  return errors;
-}
-
-function showErrors(errors) {
-  clearErrors();
-  Object.entries(errors).forEach(([key, msg]) => {
-    const span = els.form.querySelector(`[data-error="${key}"]`);
-    if (span) span.textContent = msg;
-    const input = $(key);
-    if (input) input.classList.add("invalid");
+  const badDays = d.availableDays.filter(function (day) {
+    return VALID_DAYS.indexOf(day) === -1;
   });
-}
+  if (d.availableDays.length === 0 || badDays.length > 0) {
+    setError("availableDays", "Use valid day names separated by commas.");
+    ok = false;
+  }
 
-function clearErrors() {
-  els.form.querySelectorAll(".error").forEach((s) => (s.textContent = ""));
-  els.form.querySelectorAll(".invalid").forEach((el) => el.classList.remove("invalid"));
-}
-
-/* ---------- CRUD ---------- */
-
-function buildDoctorInfo(d, prev = {}) {
-  const spec = db.specialties.find((s) => s.id === d.specialtyId);
-  return {
-    ...prev,
-    specialtyId: d.specialtyId,
-    specialtyName: spec ? spec.name : "",
-    bio: d.bio,
-    qualifications: prev.qualifications ?? [],
-    experienceYears: Number(d.experienceYears),
-    consultationFee: Number(d.consultationFee),
-    rating: prev.rating ?? 0,
-    reviewsCount: prev.reviewsCount ?? 0,
-    availableDays: d.availableDays,
-    availableTimes: d.availableTimes,
-    clinicAddress: d.clinicAddress,
-    clinicPhone: d.clinicPhone,
-    languages: d.languages,
-    isActive: d.isActive,
-  };
-}
-
-function createDoctor(d) {
-  db.meta.lastUserId += 1;
-  db.users.push({
-    id: db.meta.lastUserId,
-    name: d.name,
-    email: d.email,
-    password: d.password,
-    phone: d.phone,
-    role: "doctor",
-    gender: d.gender,
-    birthDate: d.birthDate,
-    avatar: null,
-    address: d.address,
-    createdAt: today(),
-    doctorInfo: buildDoctorInfo(d),
+  const badTimes = d.availableTimes.filter(function (t) {
+    return t.length !== 5 || t.indexOf(":") !== 2;
   });
-  showToast("Doctor added successfully.");
+  if (d.availableTimes.length === 0 || badTimes.length > 0) {
+    setError("availableTimes", "Use times like 10:00, 14:30 separated by commas.");
+    ok = false;
+  }
+
+  if (d.languages.length === 0) {
+    setError("languages", "Add at least one language.");
+    ok = false;
+  }
+
+  if (d.bio.length < 10) {
+    setError("bio", "Bio must be at least 10 characters.");
+    ok = false;
+  }
+
+  return ok;
 }
 
-function updateDoctor(id, d) {
-  const u = db.users.find((x) => x.id === id);
-  if (!u) return;
+/* ---------- Save / Delete ---------- */
 
-  Object.assign(u, {
-    name: d.name,
-    email: d.email,
-    phone: d.phone,
-    gender: d.gender,
-    birthDate: d.birthDate,
-    address: d.address,
-  });
+function fillDoctorInfo(info, d) {
+  info.specialtyId = d.specialtyId;
+  info.specialtyName = findSpecialtyName(d.specialtyId);
+  info.bio = d.bio;
+  info.experienceYears = Number(d.experienceYears);
+  info.consultationFee = Number(d.consultationFee);
+  info.availableDays = d.availableDays;
+  info.availableTimes = d.availableTimes;
+  info.clinicAddress = d.clinicAddress;
+  info.clinicPhone = d.clinicPhone;
+  info.languages = d.languages;
+  info.isActive = d.isActive;
+}
 
-  if (d.password) u.password = d.password;
-  u.doctorInfo = buildDoctorInfo(d, u.doctorInfo);
-  showToast("Doctor updated successfully.");
+function saveDoctor(d) {
+  if (editId !== null) {
+    const u = findUser(editId);
+
+    u.name = d.name;
+    u.email = d.email;
+    u.phone = d.phone;
+    u.gender = d.gender;
+    u.birthDate = d.birthDate;
+    u.address = d.address;
+    if (d.password !== "") u.password = d.password;
+    fillDoctorInfo(u.doctorInfo, d);
+
+    showToast("Doctor updated successfully.", "success");
+  } else {
+    db.meta.lastUserId = db.meta.lastUserId + 1;
+
+    const info = { qualifications: [], rating: 0, reviewsCount: 0 };
+    fillDoctorInfo(info, d);
+
+    db.users.push({
+      id: db.meta.lastUserId,
+      name: d.name,
+      email: d.email,
+      password: d.password,
+      phone: d.phone,
+      role: "doctor",
+      gender: d.gender,
+      birthDate: d.birthDate,
+      avatar: null,
+      address: d.address,
+      createdAt: todayStr(),
+      doctorInfo: info,
+    });
+
+    showToast("Doctor added successfully.", "success");
+  }
+
+  save();
 }
 
 function deleteDoctor(id) {
-  const hasActive = db.appointments.some(
-    (a) => a.doctorId === id && ["pending", "confirmed"].includes(a.status)
-  );
+  const activeAppointments = db.appointments.filter(function (a) {
+    return a.doctorId === id && (a.status === "pending" || a.status === "confirmed");
+  });
 
-  if (hasActive) {
+  if (activeAppointments.length > 0) {
     showToast("Can't delete: this doctor has pending or confirmed appointments.", "error");
     return;
   }
 
   if (!confirm("Are you sure you want to delete this doctor?")) return;
 
-  db.users = db.users.filter((u) => u.id !== id);
+  db.users = db.users.filter(function (u) {
+    return u.id !== id;
+  });
+
   save();
   render();
-  showToast("Doctor deleted.");
+  showToast("Doctor deleted.", "success");
 }
 
 /* ---------- Events ---------- */
 
-els.newBtn.addEventListener("click", openAddForm);
-els.cancelBtn.addEventListener("click", closeForm);
-els.search.addEventListener("input", render);
+document.getElementById("new-doctor-btn").onclick = openAddForm;
+document.getElementById("cancel-btn").onclick = closeForm;
+document.getElementById("search").oninput = render;
 
-els.body.addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-action]");
-  if (!btn) return;
-
-  const id = Number(btn.dataset.id);
-  if (btn.dataset.action === "edit") openEditForm(id);
-  if (btn.dataset.action === "delete") deleteDoctor(id);
-});
-
-els.form.addEventListener("submit", (e) => {
+document.getElementById("doctor-form").onsubmit = function (e) {
   e.preventDefault();
-
-  const editingId = els.id.value ? Number(els.id.value) : null;
   const d = readForm();
-  const errors = validate(d, editingId);
 
-  showErrors(errors);
-  if (Object.keys(errors).length > 0) return;
+  if (!validate(d)) return;
 
-  if (editingId) {
-    updateDoctor(editingId, d);
-  } else {
-    createDoctor(d);
-  }
-
-  save();
+  saveDoctor(d);
   closeForm();
   render();
-});
-
-/* ---------- Init ---------- */
+};
 
 populateSpecialties();
 render();
