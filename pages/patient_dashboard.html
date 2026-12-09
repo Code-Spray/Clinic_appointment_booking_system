@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthier Clinics | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/patient_style.css">
+    <script src="../js/patient_all.js"></script>
+</head>
+
+<body class="full-container" data-page="dashboard">
+    <nav class="left-container">
+        <div class="logo-container">
+            <h1><i class="fa-solid fa-heart-pulse"></i></h1>
+            <h2>Healthier Clinics</h2>
+        </div>
+        <div class="menu-container">
+            <a class="chosen-tab-menu" href="patient_dashboard.html"><i class="fa-solid fa-tachograph-digital"></i> Dashboard</a>
+            <a href="myappointments.html"><i class="fa-regular fa-calendar-check"></i> My Appointments</a>
+            <a href="bookappointment.html"><i class="fa-solid fa-calendar-plus"></i> Book Appointment</a>
+            <a href="doctors.html"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
+            <a href="profile.html"><i class="fa-solid fa-circle-user"></i> Profile</a>
+        </div>
+    </nav>
+    <main class="right-container">
+        <header class="header-container">
+            <div class="left-header-container">
+                <h1>Dashboard</h1>
+                <p>Welcome back, Patient! Here is your overview</p>
+            </div>
+            <div class="right-header-container">
+                <button type="button" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </header>
+        <section class="bottom-container">
+            <div class="cards-container">
+                <div class="card-container next-appointment-card">
+                    <div class="left-card-container">
+                        <div class="left-card-heading-container">
+                            <p>Next Appointment</p>
+                        </div>
+                        <div class="left-card-info-container">
+                            <h2 id="nextDate">—</h2>
+                            <p id="nextInfo"></p>
+                        </div>
+                    </div>
+                    <div class="right-card-container next-appointment-icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                </div>
+                <div class="card-container completed-appointments-card">
+                    <div class="left-card-container">
+                        <div class="left-card-heading-container">
+                            <p>Completed Appointments</p>
+                        </div>
+                        <div class="left-card-info-container">
+                            <h2 id="completedCount">0</h2>
+                        </div>
+                    </div>
+                    <div class="right-card-container completed-appointments-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="card-container pending-appointments-card">
+                    <div class="left-card-container">
+                        <div class="left-card-heading-container">
+                            <p>Pending Appointments</p>
+                        </div>
+                        <div class="left-card-info-container">
+                            <h2 id="pendingCount">0</h2>
+                        </div>
+                    </div>
+                    <div class="right-card-container pending-appointments-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="appointments-container">
+                <div class="appointments-header-container">
+                    <h3>Upcoming Appointments</h3>
+                    <a href="myappointments.html">View All</a>
+                </div>
+                <div class="appointments-content-container">
+                    <ul class="appointments" id="upcomingAppointments"></ul>
+                </div>
+            </div>
+            <div class="end-bottom-buttons-container">
+                <a href="doctors.html">Find Doctor</a>
+                <a href="bookappointment.html">Book Appointment</a>
+            </div>
+        </section>
+        <footer class="footer-container">
+            <p>&copy; 2026 Healthier Clinics. All rights reserved.</p>
+        </footer>
+    </main>
+</body>
+
+</html>

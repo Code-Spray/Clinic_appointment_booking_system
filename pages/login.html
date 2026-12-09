@@ -4,75 +4,414 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - Healthier Clinics</title>
+  <title>Healthier Clinics | Login</title>
   <link rel="stylesheet" href="../css/shared.css">
   <link rel="stylesheet" href="../css/log-in.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <script src="../js/patient_all.js" data-public></script>
+  <style>
+      :root {
+          --primary: #112236;
+          --primary-hover: #1d3652;
+          --secondary: #5BBFB9;
+          --tertiary: #10B981;
+          --neutral: #64748B;
+          --danger: #DC2626;
+      }
+
+      * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+      }
+
+      .full-container {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          font-family: sans-serif;
+          background-color: white;
+      }
+
+      .content-container {
+          display: flex;
+          flex: 1;
+      }
+
+      .left-container {
+          flex: 1;
+          position: relative;
+      }
+
+      .left-container img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          filter: blur(1.3px);
+          -webkit-mask-image: linear-gradient(to right, black 50%, transparent 100%);
+          mask-image: linear-gradient(to right, black 50%, transparent 100%);
+      }
+
+      .image-text-container {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 50px;
+          left: 70px;
+          max-width: 70%;
+          font-size: 20px;
+          color: var(--primary);
+          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+          z-index: 2;
+      }
+
+      .right-container {
+          display: flex;
+          flex: 1;
+          min-width: 0;
+          justify-content: center;
+          align-items: center;
+          margin: 30px;
+      }
+
+      .form-container {
+          width: 100%;
+          max-width: 600px;
+          display: flex;
+          flex-direction: column;
+          background-color: var(--primary);
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+          padding: 20px;
+          border-radius: 20px;
+      }
+
+      .headings-container {
+          color: white;
+          text-align: center;
+      }
+
+      .headings-container h1,
+      .headings-container p {
+          padding-bottom: 5px;
+          padding-top: 10px;
+      }
+
+      .inputs-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding-bottom: 20px;
+          padding-left: 50px;
+          padding-right: 50px;
+          padding-top: 20px;
+      }
+
+      .input-container {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+      }
+
+      .input-container label {
+          color: white;
+          margin-bottom: 5px;
+      }
+
+      .input-container input {
+          margin-bottom: 20px;
+      }
+
+      .button-container button {
+          background-color: var(--secondary);
+          color: var(--primary);
+          font-weight: 600;
+          cursor: pointer;
+      }
+
+      .input-container input,
+      .button-container button {
+          width: 100%;
+          padding: 10px;
+          font-size: 15px;
+          border-radius: 10px;
+          border: 2px solid transparent;
+      }
+
+      input:focus {
+          outline: none;
+          border-color: var(--secondary);
+          box-shadow: 0 0 5px var(--secondary);
+          transition: 0.5s;
+      }
+
+      .button-container {
+          width: 80%;
+          transition: 0.5s;
+      }
+
+      .button-container:hover {
+          width: 100%;
+      }
+
+      .button-container button:hover {
+          background-color: var(--tertiary);
+          transition: 0.5s;
+      }
+
+      .button-container button:active {
+          padding: 15px;
+      }
+
+      .signup-container {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          font-size: 15px;
+      }
+
+      .signup-container p {
+          color: white;
+          margin-right: 10px;
+      }
+
+      .signup-container a {
+          transition: 0.5s
+      }
+
+      .signup-container a:link {
+          color: white;
+          text-decoration: none;
+      }
+
+      .signup-container a:visited {
+          color: white;
+      }
+
+      .signup-container a:hover {
+          color: var(--secondary);
+      }
+
+      .signup-container a:active {
+          color: var(--tertiary);
+      }
+
+      .footer-container {
+          width: 100%;
+          text-align: center;
+          padding: 20px;
+          background-color: var(--primary);
+          color: white;
+          font-size: 15px;
+      }
+
+      /* ---------- Toast notifications ---------- */
+
+      .toast-container {
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          z-index: 1100;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          max-width: calc(100vw - 40px);
+          pointer-events: none;
+      }
+
+      .toast {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-width: 260px;
+          max-width: 380px;
+          padding: 14px 18px;
+          border-radius: 12px;
+          border-left: 5px solid var(--tertiary);
+          background-color: #fff;
+          color: var(--primary);
+          font-size: 15px;
+          box-shadow: 0 10px 30px rgba(17, 34, 54, 0.25);
+          opacity: 0;
+          transform: translateX(30px);
+          transition: opacity 0.35s, transform 0.35s;
+          pointer-events: auto;
+      }
+
+      .toast.show {
+          opacity: 1;
+          transform: none;
+      }
+
+      .toast i {
+          font-size: 20px;
+          color: var(--tertiary);
+      }
+
+      .toast-error {
+          border-left-color: var(--danger);
+      }
+
+      .toast-error i {
+          color: var(--danger);
+      }
+
+      /* ---------- Responsive ---------- */
+
+      @media (max-width: 900px) {
+          .content-container {
+              flex-direction: column;
+          }
+
+          .left-container {
+              flex: none;
+              height: 230px;
+          }
+
+          .left-container img {
+              -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+              mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+          }
+
+          .image-text-container {
+              top: 24px;
+              left: 24px;
+              right: 24px;
+              max-width: none;
+          }
+
+          .image-text-container h1 {
+              font-size: 26px;
+          }
+
+          .image-text-container h2 {
+              font-size: 18px;
+          }
+
+          .right-container {
+              margin: 10px 16px 30px;
+          }
+      }
+
+      @media (max-width: 640px) {
+          .toast-container {
+              top: 12px;
+              left: 12px;
+              right: 12px;
+              max-width: none;
+          }
+
+          .toast {
+              min-width: 0;
+              max-width: none;
+              transform: translateY(-20px);
+          }
+
+          .toast.show {
+              transform: none;
+          }
+      }
+
+      @media (max-width: 480px) {
+          .left-container {
+              height: 180px;
+          }
+
+          .image-text-container {
+              top: 16px;
+              left: 16px;
+              right: 16px;
+          }
+
+          .image-text-container h1 {
+              font-size: 21px;
+          }
+
+          .image-text-container h2 {
+              font-size: 16px;
+          }
+
+          .right-container {
+              margin: 8px 12px 24px;
+          }
+
+          .form-container {
+              padding: 16px;
+              border-radius: 16px;
+          }
+
+          .headings-container h1 {
+              font-size: 22px;
+          }
+
+          .inputs-container {
+              padding: 20px 6px;
+          }
+
+          .button-container {
+              width: 100%;
+          }
+      }
+  </style>
 </head>
 
-<body>
-
+<body class="full-container" data-page="login">
   <!-- Shared Navbar -->
-    <!-- <header class="navbar">
-        <div class="logo">
-            Healthier Clinics
-        </div>
-        <nav class="nav-links">
-            <a href="#">Home</a>
-            <a href="#">Profile</a>
-        </nav>
-        <div class="nav-actions">
-            <a href="login.html" class="btn-login">Login</a>
-            <a href="sign-up.html" class="btn-signup">Sign Up</a>
-        </div>
-    </header> -->
+  <!-- <header class="navbar">
+      <div class="logo">
+          Healthier Clinics
+      </div>
+      <nav class="nav-links">
+          <a href="#">Home</a>
+          <a href="#">Profile</a>
+      </nav>
+      <div class="nav-actions">
+          <a href="login.html" class="btn-login">Login</a>
+          <a href="sign-up.html" class="btn-signup">Sign Up</a>
+      </div>
+  </header> -->
 
   <!-- Main Content -->
-  <main class="main-container">
-    <section class="form-card">
-      <h1>Welcome Back</h1>
-      <p class="subtitle">Log in to your account to manage appointments, view records, and access your care.</p>
-
-      <form action="#" method="POST">
-        <!-- Email -->
-        <div class="input-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" placeholder="jane.doe@example.com" required>
+  <main class="content-container">
+    <div class="left-container">
+      <img src="../images/welcome.png" alt="Welcome to Healthier Clinics">
+      <div class="image-text-container">
+          <h1>Protect Yourself and Your Family</h1>
+          <h2>Easy Online Appointments</h2>
+      </div>
+    </div>
+    <div class="right-container">
+      <div class="form-container">
+        <div class="headings-container">
+          <h1>Welcome to Healthier Clinics</h1>
+          <p>Please fill in your information</p>
         </div>
-
-        <!-- Password -->
-        <div class="input-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" placeholder="Enter your password" required>
-        </div>
-
-        <!-- Remember + Forgot -->
-        <div class="options-row">
-          <div class="checkbox-group">
-            <input type="checkbox" id="remember">
-            <label for="remember">Remember me</label>
+        <form class="inputs-container" id="loginForm" novalidate>
+          <div class="input-container">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email">
           </div>
-          <a href="#" class="forgot-link">Forgot password?</a>
+          <div class="input-container">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password">
+          </div>
+          <div class="button-container">
+            <button type="submit">Login</button>
+          </div>
+        </form>
+        <div class="signup-container">
+            <p>Don't have an account?</p>
+            <a href="sign-up.html">Sign up</a>
         </div>
-
-        <!-- Error message -->
-        <p id="form-error" class="form-error"></p>
-
-        <!-- Submit -->
-        <button type="submit" class="btn-submit">Login</button>
-      </form>
-
-      <p class="signup-link">Don't have an account? <a href="sign-up.html">Create one</a></p>
-    </section>
+      </div>
+    </div>
   </main>
-
   <!-- Shared Footer -->
   <!-- <footer class="footer">
-        <p>© 2026 Healthier Clinics. All rights reserved.</p>
-    </footer> -->
-
+      <p>© 2026 Healthier Clinics. All rights reserved.</p>
+  </footer> -->
 </body>
 <script src="../js/shared.js"></script>
 <script src="../js/data.js"></script>
-<script src="../js/log-in.js"></script>
 
 </html>
