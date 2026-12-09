@@ -1,0 +1,142 @@
+.details-main {
+  flex: 1;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.back-link {
+  color: var(--neutral);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+.details-card {
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.details-top {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.details-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--tertiary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.details-top h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.details-specialty {
+  color: var(--tertiary);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.details-rating {
+  font-size: 0.85rem;
+  color: var(--neutral);
+}
+
+.details-bio {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--neutral);
+  margin-bottom: 1.5rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-box {
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+}
+
+.info-box span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--neutral);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.info-box strong {
+  font-size: 0.95rem;
+}
+
+.details-card h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.details-card ul {
+  margin: 0 0 1.5rem 1.2rem;
+  font-size: 0.9rem;
+  color: var(--neutral);
+  line-height: 1.7;
+}
+
+.btn-book {
+  display: inline-block;
+  text-decoration: none;
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn-book:hover {
+  opacity: 0.9;
+}
+
+.not-found {
+  text-align: center;
+  color: var(--neutral);
+  padding: 3rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .details-top {
+    flex-direction: column;
+    text-align: center;
+  }
+}

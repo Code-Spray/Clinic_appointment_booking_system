@@ -43,10 +43,10 @@ function getMenu(role) {
   if (role === "patient") {
     return [
       home,
+      { label: "Profile", url: pages + "patient/profile.html" },
       { label: "Dashboard", url: pages + "patient/patient_dashboard.html" },
       { label: "My Appointments", url: pages + "patient/myappointments.html" },
       { label: "Book", url: pages + "patient/bookappointment.html" },
-      { label: "Profile", url: pages + "patient/profile.html" },
     ];
   }
   if (role === "doctor") {
@@ -58,6 +58,7 @@ function getMenu(role) {
   if (role === "admin") {
     return [
       home,
+      { label: "Profile", url: pages + "admin/profile.html" },
       { label: "Doctors", url: pages + "admin/doctors.html" },
       { label: "Specialties", url: pages + "admin/specialties.html" },
       { label: "Appointments", url: pages + "admin/appointments.html" },

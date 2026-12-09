@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Admin - Healthier Clinics</title>
+    <link rel="stylesheet" href="../../css/shared.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+
+<body>
+
+    <main class="admin-main">
+
+        <section class="admin-header">
+            <div>
+                <h1>My Profile</h1>
+                <p class="subtitle">Update your account details and password.</p>
+            </div>
+        </section>
+
+        <section class="admin-card">
+            <h2>Personal information</h2>
+
+            <form id="profile-form" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name">
+                        <span class="error" data-error="name"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" disabled>
+                        <span class="error" data-error="email"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" placeholder="01xxxxxxxxx">
+                        <span class="error" data-error="phone"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" placeholder="Cairo, Egypt">
+                        <span class="error" data-error="address"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-card">
+            <h2>Change password</h2>
+
+            <form id="password-form" novalidate>
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="currentPassword">Current password</label>
+                        <input type="password" id="currentPassword">
+                        <span class="error" data-error="currentPassword"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="newPassword">New password</label>
+                        <input type="password" id="newPassword" placeholder="At least 6 characters">
+                        <span class="error" data-error="newPassword"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirmPassword">Confirm new password</label>
+                        <input type="password" id="confirmPassword">
+                        <span class="error" data-error="confirmPassword"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Change password</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+</body>
+<script src="../../js/data.js"></script>
+<script src="../../js/shared.js"></script>
+<script src="../../js/admin-profile.js"></script>
+
+</html>
