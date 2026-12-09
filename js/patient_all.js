@@ -1,11 +1,11 @@
 
 var isPublic = document.currentScript.hasAttribute('data-public');
-var loggedIn = localStorage.getItem('isLoggedIn') === 'true';
+// var loggedIn = localStorage.getItem('isLoggedIn') === 'true';
 
-// not logged in? go to the login page
-if (!isPublic && !loggedIn) {
-  location.replace('login.html');
-}
+// // not logged in? go to the login page
+// if (!isPublic && !loggedIn) {
+//   location.replace('login.html');
+// }
 
 var doctors = [
   { id: 'ahmed', name: 'Dr. Ahmed', specialty: 'cardiology', title: 'Cardiologist', days: [0, 2, 4] },

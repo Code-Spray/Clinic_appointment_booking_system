@@ -8,6 +8,7 @@ const errorBox = document.getElementById("form-error");
 const redirects = {
   patient: "patient/profile.html",
   doctor: "doctor/profile.html",
+  admin: "admin/doctors.html"
 };
 
 // Prefill email if "Remember me" was used before
