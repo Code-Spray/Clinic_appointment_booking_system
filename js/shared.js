@@ -77,8 +77,8 @@ if (folder && !user) {
   window.location.replace(homeByRole[user.role]);
 } else if (user && (currentFile === "login.html" || currentFile === "sign-up.html")) {
   window.location.replace(homeByRole[user.role]);
-} else {
-  // Build navbar and footer
+} else if (!document.body.hasAttribute("data-layout")) {
+  // Build navbar and footer (skipped for pages with their own layout, e.g. the doctor dashboard)
   const linksHTML = getMenu(user ? user.role : "guest")
     .map((item) => {
       const isActive = item.url.endsWith("/" + currentFile) ? "active" : "";
