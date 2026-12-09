@@ -1,100 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Healthier Clinics | Book Appointment</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../../css/shared.css">
-    <link rel="stylesheet" href="../../css/patient_style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment - Healthier Clinics</title>
+  <link rel="stylesheet" href="../../css/shared.css">
+  <link rel="stylesheet" href="../../css/patient.css">
 </head>
+<body data-page="book">
 
-<body class="full-container" data-page="book">
-    <nav class="left-container">
-        <div class="logo-container">
-            <h1><i class="fa-solid fa-heart-pulse"></i></h1>
-            <h2>Healthier Clinics</h2>
+  <main class="page-main">
+    <header class="page-header">
+      <h1>Book Appointment</h1>
+      <p class="subtitle">Choose a specialty, a doctor and a free time</p>
+    </header>
+
+    <section class="card card-narrow">
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="specialty">Specialty</label>
+            <select id="specialty">
+              <option value="">Select specialty</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="doctor">Doctor</label>
+            <select id="doctor" disabled>
+              <option value="">Select doctor</option>
+            </select>
+            <p class="hint" id="hint">Choose a doctor to see their working days.</p>
+          </div>
+
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date">
+          </div>
+
+          <div class="field">
+            <label for="time">Time</label>
+            <select id="time">
+              <option value="">Select time</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="notes">Reason (optional)</label>
+            <textarea id="notes" rows="3" placeholder="Briefly describe your symptoms"></textarea>
+          </div>
         </div>
-        <div class="menu-container">
-            <a href="patient_dashboard.html"><i class="fa-solid fa-tachograph-digital"></i> Dashboard</a>
-            <a href="myappointments.html"><i class="fa-regular fa-calendar-check"></i> My Appointments</a>
-            <a class="chosen-tab-menu" href="bookappointment.html"><i class="fa-solid fa-calendar-plus"></i> Book
-                Appointment</a>
-            <a href="doctors.html"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
-            <a href="profile.html"><i class="fa-solid fa-circle-user"></i> Profile</a>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Book appointment</button>
         </div>
-    </nav>
-    <main class="right-container">
-        <header class="header-container">
-            <div class="left-header-container">
-                <h1>Book Appointment</h1>
-                <p>Book your appointment at your suitable time</p>
-            </div>
-            <div class="right-header-container">
-                <button type="button" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
-            </div>
-        </header>
-        <section class="bottom-container">
-            <div class="appointments-container">
-                <div class="appointments-header-container">
-                    <h3>Appointments Booking</h3>
-                </div>
-                <div class="appointments-content-container">
-                    <form class="doctor-form-container" id="bookingForm" novalidate>
-                        <div class="doctor-form-heading-container">
-                            <h4>Book your Appointment</h4>
-                            <p>Please fill in your appointment details</p>
-                        </div>
-                        <div class="doctor-information-container">
-                            <div class="doctor-form-input-container">
-                                <label for="doctorSpecialties">Doctor Specialty:</label>
-                                <select id="doctorSpecialties" name="doctor_specialties">
-                                    <option value="" disabled selected>Select Doctor Specialty...</option>
-                                    <option value="cardiology">Cardiology</option>
-                                    <option value="nephrology">Nephrology</option>
-                                    <option value="ophthalmology">Ophthalmology</option>
-                                </select>
-                            </div>
-                            <div class="doctor-form-input-container">
-                                <label for="doctorNames">Doctor Name:</label>
-                                <select id="doctorNames" name="doctor_names" disabled>
-                                    <option value="" disabled selected>Select Doctor Name...</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="date-information-container">
-                            <div class="doctor-form-input-container">
-                                <label for="doctorDate">Appointment Day:</label>
-                                <input type="date" id="doctorDate" name="doctor_date" disabled>
-                                <small class="field-hint" id="dateHint">Choose a doctor first to see their available
-                                    days.</small>
-                            </div>
-                            <div class="doctor-form-input-container">
-                                <label for="doctorTimes">Appointment Time:</label>
-                                <select id="doctorTimes" name="doctor_times" disabled>
-                                    <option value="" disabled selected>Select Appointment Time...</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="doctor-book-button-container">
-                            <button type="submit">Book Appointment</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="end-bottom-buttons-container">
-                <a href="doctors.html">Find Doctor</a>
-                <a href="myappointments.html">My Appointments</a>
-            </div>
-        </section>
-        <footer class="footer-container">
-            <p>&copy; 2026 Healthier Clinics. All rights reserved.</p>
-        </footer>
-    </main>
-    <script src="../../js/data.js"></script>
-    <script src="../../js/shared.js"></script>
-    <script src="../../js/patient_all.js"></script>
+
+        <p id="message" class="message"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="../../js/data.js"></script>
+  <script src="../../js/shared.js"></script>
+  <script src="../../js/patient.js"></script>
 </body>
-
 </html>

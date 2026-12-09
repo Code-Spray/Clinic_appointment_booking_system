@@ -1,0 +1,285 @@
+.page-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.subtitle,
+.muted {
+  font-size: 0.85rem;
+  color: var(--neutral);
+}
+
+.card {
+  background-color: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card-narrow {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+/* Dashboard stats */
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.stat p {
+  font-size: 0.85rem;
+  color: var(--neutral);
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin: 0.25rem 0;
+}
+
+/* Appointment items */
+
+.appt-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.appt-item:last-child {
+  margin-bottom: 0;
+}
+
+.appt-item h3 {
+  font-size: 1rem;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.status-pending {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.status-confirmed {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-completed {
+  background-color: #e0e7ff;
+  color: #4338ca;
+}
+
+.status-cancelled {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.empty {
+  text-align: center;
+  color: var(--neutral);
+  font-size: 0.9rem;
+  padding: 1.5rem 0;
+}
+
+.empty a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-family: inherit;
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.btn-outline {
+  background-color: var(--white);
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+/* Forms */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--primary);
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  width: 100%;
+  background-color: var(--white);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+}
+
+.field input:disabled,
+.field select:disabled {
+  background-color: #f1f5f9;
+  color: var(--neutral);
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--neutral);
+  margin-top: 0.35rem;
+}
+
+.form-actions {
+  margin-top: 1.25rem;
+}
+
+.message {
+  min-height: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--tertiary);
+  margin-top: 1rem;
+}
+
+.message.error {
+  color: #dc2626;
+}
+
+/* Doctors */
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.doctor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--tertiary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.doctor-card h3 {
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.specialty {
+  color: var(--tertiary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.doctor-card .btn {
+  margin-top: auto;
+  margin-top: 0.75rem;
+}
+
+/* Responsive */
+
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,226 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Healthier Clinics | Doctors</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../../css/shared.css">
-    <link rel="stylesheet" href="../../css/patient_style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors - Healthier Clinics</title>
+  <link rel="stylesheet" href="../../css/shared.css">
+  <link rel="stylesheet" href="../../css/patient.css">
 </head>
+<body data-page="doctors">
 
-<body class="full-container" data-page="doctors">
-    <nav class="left-container">
-        <div class="logo-container">
-            <h1><i class="fa-solid fa-heart-pulse"></i></h1>
-            <h2>Healthier Clinics</h2>
-        </div>
-        <div class="menu-container">
-            <a href="patient_dashboard.html"><i class="fa-solid fa-tachograph-digital"></i> Dashboard</a>
-            <a href="myappointments.html"><i class="fa-regular fa-calendar-check"></i> My Appointments</a>
-            <a href="bookappointment.html"><i class="fa-solid fa-calendar-plus"></i> Book Appointment</a>
-            <a class="chosen-tab-menu" href="doctors.html"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
-            <a href="profile.html"><i class="fa-solid fa-circle-user"></i> Profile</a>
-        </div>
-    </nav>
-    <main class="right-container">
-        <header class="header-container">
-            <div class="left-header-container">
-                <h1>Doctors</h1>
-                <p>Here all the available doctors</p>
-            </div>
-            <div class="right-header-container">
-                <button type="button" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
-            </div>
-        </header>
-        <section class="bottom-container">
-            <div class="doctors-container">
-                <div class="doctors-header-container">
-                    <h3>Doctors Details</h3>
-                </div>
-                <div class="doctors-content-container">
-                    <ul class="doctors-cards-container">
-                        <li class="doctor-card-container">
-                            <div class="doctor-profile-details-container">
-                                <i class="fa-solid fa-user-doctor"></i>
-                                <h4>Dr. Ahmed</h4>
-                                <p>Cardiologist</p>
-                            </div>
-                            <div class="doctor-extra-info-container">
-                                <div class="patients-counter-container extra-info">
-                                    <i class="fa-solid fa-users"></i>
-                                    <h5>300+</h5>
-                                    <p>Patients</p>
-                                </div>
-                                <div class="experience-years-container extra-info">
-                                    <i class="fa-solid fa-briefcase"></i>
-                                    <h5>8 Years</h5>
-                                    <p>Experience</p>
-                                </div>
-                                <div class="rating-container extra-info">
-                                    <i class="fa-solid fa-star"></i>
-                                    <h5>4.6</h5>
-                                    <p>Rating</p>
-                                </div>
-                            </div>
-                            <div class="doctor-days-container">
-                                <div class="days-header-container">
-                                    <p>Working Days:</p>
-                                </div>
-                                <ul class="days-container">
-                                    <li class="available">
-                                        <h5>Sun</h5>
-                                    </li>
-                                    <li>
-                                        <h5>Mon</h5>
-                                    </li>
-                                    <li class="available">
-                                        <h5>Tue</h5>
-                                    </li>
-                                    <li>
-                                        <h5>Wed</h5>
-                                    </li>
-                                    <li class="available">
-                                        <h5>Thu</h5>
-                                    </li>
-                                    <li>
-                                        <h5>Fri</h5>
-                                    </li>
-                                    <li>
-                                        <h5>Sat</h5>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="doctor-card-book-button-container">
-                                <button type="button" data-doctor="ahmed">Book Doctor</button>
-                            </div>
-                        </li>
-                        <li class="doctor-card-container">
-                            <div class="doctor-profile-details-container">
-                                <i class="fa-solid fa-user-doctor"></i>
-                                <h4>Dr. Mohamed</h4>
-                                <p>Nephrologist</p>
-                            </div>
-                            <div class="doctor-extra-info-container">
-                                <div class="patients-counter-container extra-info">
-                                    <i class="fa-solid fa-users"></i>
-                                    <h5>500+</h5>
-                                    <p>Patients</p>
-                                </div>
-                                <div class="experience-years-container extra-info">
-                                    <i class="fa-solid fa-briefcase"></i>
-                                    <h5>10 Years</h5>
-                                    <p>Experience</p>
-                                </div>
-                                <div class="rating-container extra-info">
-                                    <i class="fa-solid fa-star"></i>
-                                    <h5>4.8</h5>
-                                    <p>Rating</p>
-                                </div>
-                            </div>
-                            <div class="doctor-days-container">
-                                <div class="days-header-container">
-                                    <p>Working Days:</p>
-                                </div>
-                                <ul class="days-container">
-                                    <li class="available">
-                                        <h5>Sun</h5>
-                                    </li>
-                                    <li class="available">
-                                        <h5>Mon</h5>
-                                    </li>
-                                    <li class="available">
-                                        <h5>Tue</h5>
-                                    </li>
-                                    <li>
-                                        <h5>Wed</h5>
-                                    </li>
-                                    <li class="available">
-                                        <h5>Thu</h5>
-                                    </li>
-                                    <li>
-                                        <h5>Fri</h5>
-                                    </li>
-                                    <li>
-                                        <h5>Sat</h5>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="doctor-card-book-button-container">
-                                <button type="button" data-doctor="mohamed">Book Doctor</button>
-                            </div>
-                        </li>
-                        <li class="doctor-card-container">
-                            <div class="doctor-profile-details-container">
-                                <i class="fa-solid fa-user-doctor"></i>
-                                <h4>Dr. Eman</h4>
-                                <p>Ophthalmologist</p>
-                            </div>
-                            <div class="doctor-extra-info-container">
-                                <div class="patients-counter-container extra-info">
-                                    <i class="fa-solid fa-users"></i>
-                                    <h5>700+</h5>
-                                    <p>Patients</p>
-                                </div>
-                                <div class="experience-years-container extra-info">
-                                    <i class="fa-solid fa-briefcase"></i>
-                                    <h5>6 Years</h5>
-                                    <p>Experience</p>
-                                </div>
-                                <div class="rating-container extra-info">
-                                    <i class="fa-solid fa-star"></i>
-                                    <h5>4.9</h5>
-                                    <p>Rating</p>
-                                </div>
-                            </div>
-                            <div class="doctor-days-container">
-                                <div class="days-header-container">
-                                    <p>Working Days:</p>
-                                </div>
-                                <ul class="days-container">
-                                    <li class="available">
-                                        <h5>Sun</h5>
-                                    </li>
-                                    <li class="available">
-                                        <h5>Mon</h5>
-                                    </li>
-                                    <li class="available">
-                                        <h5>Tue</h5>
-                                    </li>
-                                    <li class="available">
-                                        <h5>Wed</h5>
-                                    </li>
-                                    <li class="available">
-                                        <h5>Thu</h5>
-                                    </li>
-                                    <li>
-                                        <h5>Fri</h5>
-                                    </li>
-                                    <li>
-                                        <h5>Sat</h5>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="doctor-card-book-button-container">
-                                <button type="button" data-doctor="eman">Book Doctor</button>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="end-bottom-buttons-container">
-                <a href="myappointments.html">My Appointments</a>
-                <a href="bookappointment.html">Book Appointment</a>
-            </div>
-        </section>
-        <footer class="footer-container">
-            <p>&copy; 2026 Healthier Clinics. All rights reserved.</p>
-        </footer>
-    </main>
-    <script src="../../js/data.js"></script>
-    <script src="../../js/shared.js"></script>
-    <script src="../../js/patient_all.js"></script>
+  <main class="page-main">
+    <header class="page-header">
+      <h1>Doctors</h1>
+      <p class="subtitle">Our available specialists</p>
+    </header>
+
+    <div class="doctors-grid" id="doctorsGrid"></div>
+  </main>
+
+  <script src="../../js/data.js"></script>
+  <script src="../../js/shared.js"></script>
+  <script src="../../js/patient.js"></script>
 </body>
-
 </html>
