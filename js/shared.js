@@ -37,7 +37,7 @@ document.querySelector("body").insertAdjacentHTML("afterbegin", `
         </nav>
         <div class="nav-actions">
             <a href="${pagesPath}login.html" class="btn-login">Login</a>
-            <a href="${pagesPath}sign-up.html" class="btn-signup">Sign Up</a>
+            <a href="${pagesPath}sign-up.html" class="btn-signup">Sign up</a>
         </div>
     </header>
 `);
