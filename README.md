@@ -1,82 +1,97 @@
-# Clinic Appointment Booking System
+# Healthier Clinics 🏥
 
-نظام بسيط لإدارة وحجز المواعيد في العيادات، مبني بالكامل باستخدام تقنيات الواجهة الأمامية (Frontend). يهدف المشروع إلى تسهيل عملية حجز المواعيد للمرضى، وإدارة أوقات العمل للأطباء، والتحكم الكامل في النظام من قبل الإدارة.
+نظام بسيط لحجز المواعيد في العيادات، مبني بـ HTML و CSS و JavaScript بس، والبيانات بتتخزن في `localStorage` (من غير باك إند).
 
-## المميزات (Features)
+## الأدوار
 
-النظام مقسم إلى ثلاث واجهات رئيسية حسب نوع المستخدم:
+| الدور | بيعمل ايه |
+|-------|-----------|
+| **المريض** | يسجل حساب، يتصفح الدكاترة، يحجز ويلغي مواعيده |
+| **الدكتور** | يشوف حجوزاته، يأكدها أو يلغيها، ويظبط مواعيده *(planned)* |
+| **الأدمن** | يدير الدكاترة والتخصصات والحجوزات والمرضى |
 
-### المريض (Patient)
-- إنشاء حساب جديد (Sign Up) وتسجيل الدخول (Login).
-- تصفح قائمة الأطباء المتاحين في الصفحة الرئيسية.
-- عرض تفاصيل ومؤهلات الطبيب.
-- حجز موعد جديد واختيار الوقت المناسب.
-- إدارة الحجوزات (عرض، إلغاء) من خلال لوحة التحكم الشخصية (Profile).
-
-### الطبيب (Doctor)
-- تسجيل الدخول من خلال حساب مخصص (يتم إنشاؤه من قبل الإدارة).
-- عرض الحجوزات القادمة والخاصة به.
-- تأكيد أو إلغاء المواعيد.
-- إدارة أوقات العمل المتاحة (Availability).
-
-### الأدمن (Admin)
-- إدارة الأطباء (إضافة، تعديل، حذف).
-- إدارة التخصصات الطبية (إضافة، تعديل، حذف).
-- عرض وإدارة جميع الحجوزات في النظام.
-- عرض وإدارة بيانات المرضى المسجلين.
-
-## التقنيات المستخدمة (Tech Stack)
-- HTML5: لبناء هيكل الصفحات.
-- CSS3: للتصميم وتنسيق الواجهات.
-- Vanilla JavaScript: لإضافة التفاعل والمنطق البرمجي.
-- LocalStorage: لحفظ بيانات المستخدمين والحجوزات مؤقتاً في المتصفح لمحاكاة عمل قاعدة البيانات.
-
-## هيكل المشروع (Folder Structure)
+## هيكل المشروع
 
 ```text
 clinic-booking-frontend/
 │
-├── index.html                  # بيعرض كروت كل الدكاترة
+├── index.html                      # الصفحة الرئيسية + كروت الدكاترة
 │
 ├── pages/
-│   ├── login.html              # تسجيل دخول (المريض/الدكتور/الأدمن)
-│   ├── sign-up.html            # إنشاء حساب مريض جديد
-│   ├── doctor-details.html     # تفاصيل ومؤهلات دكتور معين
-│   ├── appointment.html        # حجز ميعاد واختيار وقت
+│   ├── login.html                  # تسجيل الدخول (الكل)
+│   ├── sign-up.html                # إنشاء حساب مريض
+│   ├── doctor-details.html         # تفاصيل دكتور
 │   │
 │   ├── patient/
-│   │   └── profile.html        # كارت المريض وحجوزاته
+│   │   ├── patient_dashboard.html  # ملخص حجوزات المريض
+│   │   ├── profile.html            # بيانات المريض
+│   │   ├── myappointments.html     # حجوزاتي (القادمة والسابقة)
+│   │   ├── bookappointment.html    # حجز ميعاد جديد
+│   │   └── doctors.html            # قائمة الدكاترة
 │   │
 │   ├── doctor/
-│   │   └── profile.html        # كارت الدكتور وحجوزاته
+│   │   ├── profile.html            # بيانات الدكتور (planned)
+│   │   ├── appointments.html       # حجوزات الدكتور - تأكيد / إلغاء (planned)
+│   │   └── availability.html       # إدارة أيام وأوقات الشغل (planned)
 │   │
 │   └── admin/
-│       ├── doctors.html        # إضافة وتعديل ومسح الدكاترة
-│       ├── specialties.html    # إدارة التخصصات الطبية
-│       ├── appointments.html   # متابعة وإدارة كل الحجوزات
-│       └── patients.html       # عرض وإدارة بيانات المرضى
+│       ├── profile.html            # بيانات الأدمن + تغيير الباسورد
+│       ├── doctors.html            # إدارة الدكاترة
+│       ├── specialties.html        # إدارة التخصصات
+│       ├── appointments.html       # إدارة كل الحجوزات
+│       └── patients.html           # إدارة المرضى
 │
 ├── css/
-│   ├── shared.css
+│   ├── shared.css                  # ألوان + navbar + footer
 │   ├── index.css
-│   ├── auth.css
+│   ├── log-in.css
+│   ├── sign-up.css
 │   ├── doctor-details.css
-│   ├── appointment.css
-│   ├── profile.css
-│   └── admin.css
+│   ├── patient.css                 # كل صفحات المريض
+│   ├── doctor.css                  # (planned)
+│   └── admin.css                   # كل صفحات الأدمن
 │
 ├── js/
-│   ├── data.js                 # البيانات الأولية
-│   ├── shared.js
+│   ├── data.js                     # البيانات الأولية (بتتحط في localStorage)
+│   ├── shared.js                   # navbar + حماية الصفحات + logout
 │   ├── index.js
-│   ├── auth.js
+│   ├── log-in.js
+│   ├── sign-up.js
 │   ├── doctor-details.js
-│   ├── appointment.js
+│   │
+│   ├── patient-dashboard.js
 │   ├── patient-profile.js
-│   ├── doctor-profile.js
+│   ├── patient-appointments.js
+│   ├── patient-booking.js
+│   ├── patient-doctors.js
+│   │
+│   ├── doctor-profile.js           # (planned)
+│   ├── doctor-appointments.js      # (planned)
+│   ├── doctor-availability.js      # (planned)
+│   │
+│   ├── admin-utils.js
+│   ├── admin-profile.js
 │   ├── admin-doctors.js
 │   ├── admin-specialties.js
 │   ├── admin-appointments.js
 │   └── admin-patients.js
 │
+├── icons/                          # أيقونات SVG لكروت الدكاترة
 └── images/
+```
+
+## ازاي تشغله
+
+افتح `index.html` في المتصفح.
+
+حسابات تجريبية:
+
+| الدور | الإيميل | الباسورد |
+|-------|---------|----------|
+| أدمن | admin@clinic.com | admin123 |
+| مريض | mohamed@example.com | patient123 |
+| دكتور | mona.hassan@clinic.com | doctor123 |
+
+## التقنيات
+
+HTML5 · CSS3 · Vanilla JavaScript · LocalStorage
