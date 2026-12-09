@@ -167,3 +167,18 @@ body {
   color: var(--primary);
   font-weight: 600;
 }
+.nav-links a.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.nav-user {
+  font-size: 0.85rem;
+  color: var(--neutral);
+  align-self: center;
+}
+
+button.btn-login {
+  cursor: pointer;
+  font-family: inherit;
+}
