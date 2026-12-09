@@ -284,6 +284,9 @@ const data = {
     { id: 8, name: "Obstetrics & Gynecology", nameAr: "النساء والتوليد", icon: "🤰", description: "Women's health, pregnancy, and childbirth care" }
   ],
 
+  // doctor time slots: { id, doctorId, date, start, end, isAvailable }
+  timeSlots: [],
+
   // last used ids (for generating new ones)
   meta: {
     lastUserId: 8,

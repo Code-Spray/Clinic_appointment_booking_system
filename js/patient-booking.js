@@ -145,13 +145,22 @@ function fillTimes() {
     }
   });
 
+  // time ranges the doctor blocked for this date (doctor dashboard > time slots)
+  const blocked = (db.timeSlots || []).filter(function (s) {
+    return s.doctorId === doctor.id && s.date === dateIn.value && !s.isAvailable;
+  });
+
   let html = "";
   doctor.doctorInfo.availableTimes.forEach(function (t) {
     const parts = t.split(":");
     const minutes = Number(parts[0]) * 60 + Number(parts[1]);
     const passed = isToday && minutes <= nowMinutes;
 
-    if (bookedTimes.indexOf(t) === -1 && !passed) {
+    const isBlocked = blocked.some(function (s) {
+      return t >= s.start && t < s.end;
+    });
+
+    if (bookedTimes.indexOf(t) === -1 && !passed && !isBlocked) {
       html += '<option value="' + t + '">' + formatTime(t) + '</option>';
     }
   });
@@ -234,6 +243,15 @@ function bookAppointment(e) {
   const taken = db.appointments.filter(function (a) {
     return a.doctorId === doctor.id && a.date === date && a.time === time && a.status !== "cancelled";
   });
+  const blockedNow = (db.timeSlots || []).filter(function (s) {
+    return s.doctorId === doctor.id && s.date === date && !s.isAvailable && time >= s.start && time < s.end;
+  });
+  if (blockedNow.length > 0) {
+    showMsg("The doctor is not available at this time, please choose another one.", true);
+    fillTimes();
+    return;
+  }
+
   if (taken.length > 0) {
     showMsg("This time was just booked, please choose another one.", true);
     fillTimes();
